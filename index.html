@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SL-MOIC Public Speaking Masterclass</title>
+<meta name="description" content="Apply for the SL-MOIC Alumni Public Speaking Masterclass: six sessions over two weeks and a final speaking showcase.">
+<meta name="claude:search" content="Website and application form for the SL-MOIC Alumni Public Speaking Masterclass, a six-session, two-week programme. Visitors read about the programme and fill in a ten-question registration form; submissions go to the organisers. Deep green and gold design with a stage and podium illustration.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, warm, ceremonial — a youth diplomacy alumni network inviting its own.
+   IDEA: the conference stage — podium, microphone, spotlight, delegates' placards.
+   PICTURE: an SVG stage with a lit podium and a ring of flags, large in the hero.
+   COLOUR and TYPE: deep green #0b3d2e (OIC/Sierra Leone green), white, gold accent #e8b13a; Fraunces + Figtree.
+   LAYOUT: nav, hero poster, programme facts, who it's for, six sessions, form in one calm column, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07261d);--ink:light-dark(#0f1f1a,#eef5f1);--mut:light-dark(#4d615a,#a9c2b8);--g:#0b3d2e;--g2:light-dark(#e9f3ee,#0e3428);--gold:#e8b13a;--line:light-dark(#d5e2dc,#1d4a3b);--card:light-dark(#fff,#0a2f24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:20px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Fraunces,serif;font-size:19px;margin-right:auto}nav a{color:#dfeee7;text-decoration:none;font-weight:500}
+nav a.cta{background:var(--gold);color:#1b1404;padding:8px 16px;border-radius:99px}
+.hero{background:var(--g);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero p{color:#cfe3da;font-size:18px;max-width:34em}.hero svg{width:100%;height:auto;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;border:0;background:var(--gold);color:#1b1404;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66;margin-left:10px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid #ffffff33}
+.facts div{padding:14px 12px 0 0}.facts strong{display:block;font-family:Fraunces,serif;font-size:30px;color:var(--gold)}.facts span{color:#cfe3da;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{color:var(--mut);margin:0}
+.alt{background:var(--g2)}
+.sess{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 40px}
+.sess li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.sess i{font:700 34px Fraunces,serif;font-style:normal;color:var(--gold)}.sess p{margin:0;color:var(--mut)}
+form{max-width:720px;margin:auto}
+fieldset{border:0;padding:0;margin:0 0 30px}legend,label.q{font-weight:600;font-size:17px;margin-bottom:4px;display:block}
+.hint{color:var(--mut);font-size:14px;margin:0 0 10px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:16px Figtree,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.opt{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.opt input{width:20px;height:20px;accent-color:var(--g);flex:none}
+.opt:has(input:checked){border-color:var(--gold);background:light-dark(#fff8e8,#1a3a22)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.err{color:#c0392b;font-size:14px;margin-top:6px;display:none}.bad .err{display:block}.bad input,.bad textarea{border-color:#c0392b}
+.req{color:#c0392b}
+.progress{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:0 0 26px;position:sticky;top:64px;z-index:4}.progress div{height:100%;width:0;background:var(--gold);transition:width .3s}
+#done{display:none;text-align:center;max-width:620px;margin:auto}
+.note{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+#admin{display:none}
+footer{background:var(--g);color:#cfe3da;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.sess{grid-template-columns:1fr}}
+@media(max-width:600px){.facts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}nav a:not(.cta){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spot{animation:none!important}}
+@keyframes sway{0%,100%{opacity:.55}50%{opacity:.8}}
+</style></head><body>
+<nav><b>SL-MOIC Alumni</b><a href="#about">About</a><a href="#sessions">Programme</a><a href="#apply" class="cta">Apply now</a></nav>
+
+<header class="band hero"><div class="wrap" style="max-width:none">
+<h1>Find your voice. Own the room.</h1>
+<p>The SL-MOIC Alumni Public Speaking Masterclass is a practical, two-week programme for former delegates and officials of the Sierra Leone Model Organization of Islamic Cooperation — built to turn nerves into presence and ideas into speeches people remember.</p>
+<a href="#apply" class="btn">Apply for a place</a><a href="#sessions" class="btn ghost">See the programme</a>
+<div class="facts"><div><strong>6</strong><span>live sessions</span></div><div><strong>2</strong><span>weeks</span></div><div><strong>1</strong><span>final speaking showcase</span></div><div><strong>10</strong><span>questions to apply</span></div></div>
+</div>
+<svg viewBox="0 0 520 400" role="img" aria-label="A lit podium with a microphone on a conference stage, flags behind it">
+<defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#e8b13a" stop-opacity="0"/></linearGradient>
+<linearGradient id="pd" x1="0" x2="1"><stop offset="0" stop-color="#14523f"/><stop offset="1" stop-color="#082a20"/></linearGradient>
+<g id="fl"><rect x="0" y="0" width="3" height="120" fill="#c9d8d1"/><path d="M3 4h46l-8 14 8 14H3z"/></g></defs>
+<rect x="20" y="40" width="480" height="300" rx="18" fill="#0f4a38"/>
+<g fill="#1e8449"><use href="#fl" x="70" y="80"/></g><g fill="#ffffff"><use href="#fl" x="130" y="70"/></g><g fill="#2e86c1"><use href="#fl" x="190" y="62"/></g>
+<g fill="#e8b13a"><use href="#fl" x="300" y="62"/></g><g fill="#1e8449"><use href="#fl" x="360" y="70"/></g><g fill="#c0392b"><use href="#fl" x="420" y="80"/></g>
+<polygon class="spot" points="230,0 290,0 380,340 140,340" fill="url(#sp)" style="animation:sway 5s ease-in-out infinite"/>
+<rect x="0" y="330" width="520" height="70" fill="#062219"/><ellipse cx="260" cy="338" rx="120" ry="14" fill="#e8b13a" opacity=".35"/>
+<path d="M200 200h120l-12 138H212z" fill="url(#pd)"/><rect x="190" y="190" width="140" height="18" rx="4" fill="#1b6b52"/><rect x="190" y="190" width="140" height="4" rx="2" fill="#f5e2b0"/>
+<circle cx="260" cy="262" r="22" fill="none" stroke="#e8b13a" stroke-width="3"/><path d="M260 248l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#e8b13a"/>
+<path d="M250 190 C252 160 266 150 272 140" stroke="#cfd8d4" stroke-width="3" fill="none"/><rect x="266" y="124" width="14" height="22" rx="7" fill="#2b2b2b" transform="rotate(25 273 135)"/>
+</svg></header>
+
+<section class="band" id="about"><div class="wrap">
+<h2>Why this masterclass</h2><p class="note" style="font-size:17px;max-width:46em">At SL-MOIC you debated resolutions and chaired committees. This programme builds on that experience — and on where each speaker is today — with practice, feedback and a stage of your own at the end.</p>
+<div class="grid3" style="margin-top:24px">
+<div class="card"><h3>Beat stage fright</h3><p>Practical techniques for managing glossophobia, so nerves become energy rather than a barrier.</p></div>
+<div class="card"><h3>Speak with structure</h3><p>Organise ideas clearly, keep your train of thought, and land your message every time.</p></div>
+<div class="card"><h3>Command your delivery</h3><p>Voice projection, pace, body language and audience engagement — practised, not just discussed.</p></div>
+</div></div></section>
+
+<section class="band alt" id="sessions"><div class="wrap">
+<h2>Six sessions, two weeks, one showcase</h2><p class="note">Participants commit to all six sessions, the practical exercises and the final speaking showcase.</p>
+<ul class="sess">
+<li><i>1</i><div><h3>Foundations &amp; fear</h3><p>Understanding glossophobia and building a confident speaker mindset.</p></div></li>
+<li><i>2</i><div><h3>Crafting your message</h3><p>Structure, clarity and making ideas easy to follow.</p></div></li>
+<li><i>3</i><div><h3>Voice &amp; delivery</h3><p>Projection, pace, pauses and expressive speech.</p></div></li>
+<li><i>4</i><div><h3>Presence &amp; body language</h3><p>Posture, gesture, eye contact and using the stage.</p></div></li>
+<li><i>5</i><div><h3>Engaging any audience</h3><p>Storytelling, persuasion and handling questions.</p></div></li>
+<li><i>6</i><div><h3>Final speaking showcase</h3><p>Deliver your speech and receive feedback.</p></div></li>
+</ul><p class="note">Session topics are an outline; the organising team will confirm dates and venue with selected participants.</p>
+</div></section>
+
+<section class="band" id="apply">
+<form id="f" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<p hidden><label>Leave blank <input name="bot-field"></label></p>
+<h2>Registration form</h2><p class="hint">All questions are required unless marked optional. Your answers go only to the organising team.</p>
+<div class="progress" aria-hidden="true"><div id="bar"></div></div>
+<fieldset data-k="name"><label class="q" for="name">1. Full name <span class="req">*</span></label><input type="text" id="name" autocomplete="name"><div class="err">Please enter your full name.</div></fieldset>
+<fieldset data-k="contact"><legend>2. Contact information <span class="req">*</span></legend><p class="hint">Your active phone number and email address.</p>
+<div class="two"><input type="tel" id="phone" placeholder="Phone, e.g. +232 76 123 456" autocomplete="tel" aria-label="Phone number"><input type="email" id="email" placeholder="Email address" autocomplete="email" aria-label="Email address"></div><div class="err">Please enter a phone number and a valid email.</div></fieldset>
+<fieldset data-k="editions"><label class="q" for="editions">3. SL-MOIC participation history <span class="req">*</span></label><p class="hint">Which edition(s) of the Sierra Leone Model Organization of Islamic Cooperation have you attended?</p><input type="text" id="editions" placeholder="e.g. 2023 and 2024 editions"><div class="err">Please tell us which edition(s) you attended.</div></fieldset>
+<fieldset data-k="roles" data-multi data-other="Other"><legend>4. Your SL-MOIC experience <span class="req">*</span></legend><p class="hint">What role(s) have you played? Select all that apply.</p><div class="o"></div><div class="err">Select at least one role.</div></fieldset>
+<fieldset data-k="level"><legend>5. Public speaking experience <span class="req">*</span></legend><p class="hint">How would you describe your current public speaking experience?</p><div class="o"></div><div class="err">Please choose one.</div></fieldset>
+<fieldset data-k="feeling"><legend>6. Glossophobia assessment <span class="req">*</span></legend><p class="hint">How do you feel when speaking in front of an audience?</p><div class="o"></div><div class="err">Please choose one.</div></fieldset>
+<fieldset data-k="challenge" data-other="Other"><legend>7. Your biggest communication challenge <span class="req">*</span></legend><p class="hint">What is your greatest challenge when speaking or communicating publicly?</p><div class="o"></div><div class="err">Please choose one.</div></fieldset>
+<fieldset data-k="skills"><legend>8. Masterclass expectations <span class="req">*</span></legend><p class="hint">The top three skills you hope to develop.</p>
+<input type="text" id="s1" placeholder="Skill 1" aria-label="Skill 1" style="margin-bottom:8px"><input type="text" id="s2" placeholder="Skill 2" aria-label="Skill 2" style="margin-bottom:8px"><input type="text" id="s3" placeholder="Skill 3" aria-label="Skill 3"><div class="err">Please list three skills.</div></fieldset>
+<fieldset data-k="goal"><label class="q" for="goal">9. Personal development goal <span class="req">*</span></label><p class="hint">How will you apply these skills in your academic, professional, leadership or personal life?</p><textarea id="goal"></textarea><div class="err">Please share your goal.</div></fieldset>
+<fieldset data-k="commit"><legend>10. Commitment to participation <span class="req">*</span></legend><p class="hint">Are you available and committed to attending all six sessions over the two weeks, taking part in practical exercises and completing the final speaking showcase?</p><div class="o"></div><div class="err">Please choose one.</div></fieldset>
+<button class="btn" type="submit" id="sub" style="width:100%">Submit application</button>
+<p class="note" id="msg" role="status" style="text-align:center"></p>
+</form>
+<div id="done"><h2>Application received</h2><p>Thank you, <span id="dn"></span>. The organising team will review your application and contact you by phone or email.</p></div>
+</section>
+
+
+
+<form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="editions"><input name="roles"><input name="level"><input name="feeling"><input name="challenge"><input name="skills"><input name="goal"><input name="commit"><input name="submitted"></form>
+
+<footer class="band"><div class="wrap">SL-MOIC Alumni Network · Public Speaking Masterclass · Questions? Contact the organising committee.</div></footer>
+
+<script>{
+const OPTS={roles:["Delegate","Chairperson / Vice Chairperson","Rapporteur","Secretary","Organising Committee","Other"],
+level:["Beginner – I have little or no experience.","Developing – I have spoken publicly a few times.","Intermediate – I am comfortable speaking in some settings.","Advanced – I speak publicly regularly."],
+feeling:["Extremely nervous or anxious.","Nervous but able to manage.","Fairly comfortable.","Very confident and relaxed."],
+challenge:["Fear of making mistakes or being judged.","Shyness or lack of confidence.","Forgetting what to say or losing my train of thought.","Difficulty expressing my ideas clearly.","Poor voice projection or speech delivery.","Difficulty engaging an audience.","Other"],
+commit:["Yes, absolutely.","No.","I may need to discuss scheduling."]};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),f=$('f');
+for(const fs of f.querySelectorAll('fieldset[data-k]')){const k=fs.dataset.k,o=fs.querySelector('.o');if(!o)continue;const t=fs.hasAttribute('data-multi')?'checkbox':'radio';
+o.innerHTML=OPTS[k].map((v,i)=>`<label class="opt"><input type="${t}" name="${k}" value="${esc(v)}" id="${k}${i}">${esc(v)}</label>`).join('')+(fs.dataset.other?`<input type="text" id="${k}_other" placeholder="Please specify" aria-label="Please specify" style="display:none">`:'');}
+const vals=n=>[...f.querySelectorAll(`[name=${n}]:checked`)].map(e=>e.value);
+const read=()=>({name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),editions:$('editions').value.trim(),
+roles:vals('roles'),roles_other:$('roles_other').value.trim(),level:vals('level')[0]||'',feeling:vals('feeling')[0]||'',challenge:vals('challenge')[0]||'',challenge_other:$('challenge_other').value.trim(),
+skills:[$('s1').value.trim(),$('s2').value.trim(),$('s3').value.trim()],goal:$('goal').value.trim(),commit:vals('commit')[0]||''});
+const checks={name:a=>a.name.length>1,contact:a=>a.phone.replace(/\D/g,'').length>=7&&/^\S+@\S+\.\S+$/.test(a.email),editions:a=>a.editions,roles:a=>a.roles.length&&(!a.roles.includes('Other')||a.roles_other),
+level:a=>a.level,feeling:a=>a.feeling,challenge:a=>a.challenge&&(a.challenge!=='Other'||a.challenge_other),skills:a=>a.skills.every(Boolean),goal:a=>a.goal.length>9,commit:a=>a.commit};
+const prog=()=>{const a=read(),n=Object.values(checks).filter(c=>c(a)).length;$('bar').style.width=n*10+'%';
+$('roles_other').style.display=a.roles.includes('Other')?'block':'none';$('challenge_other').style.display=a.challenge==='Other'?'block':'none';
+try{localStorage.setItem('moic-draft',JSON.stringify(a))}catch(e){}};
+const fill=a=>{if(!a)return;for(const k of['name','phone','email','editions','goal','roles_other','challenge_other'])if(a[k])$(k).value=a[k];(a.skills||[]).forEach((s,i)=>$('s'+(i+1)).value=s||'');
+for(const k of['roles','level','feeling','challenge','commit']){const v=[].concat(a[k]||[]);f.querySelectorAll(`[name=${k}]`).forEach(e=>e.checked=v.includes(e.value))}prog()};
+try{fill(JSON.parse(localStorage.getItem('moic-draft')))}catch(e){}
+f.addEventListener('input',e=>{prog();e.target.closest('fieldset')?.classList.remove('bad')});
+f.addEventListener('submit',async e=>{e.preventDefault();const a=read();let first=null;
+for(const fs of f.querySelectorAll('fieldset[data-k]')){const ok=checks[fs.dataset.k](a);fs.classList.toggle('bad',!ok);if(!ok&&!first)first=fs}
+if(first){first.scrollIntoView({block:'center'});$('msg').textContent='Please complete the highlighted questions.';return}
+$('sub').disabled=true;$('msg').textContent='Submitting…';
+const body=new URLSearchParams({'form-name':'registration','bot-field':f.querySelector('[name=bot-field]').value,name:a.name,phone:a.phone,email:a.email,editions:a.editions,
+roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),level:a.level,feeling:a.feeling,
+challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,skills:a.skills.join('; '),goal:a.goal,commit:a.commit,submitted:new Date().toLocaleString()});
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;
+try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent=''}
+catch(err){$('msg').textContent='Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
+prog();
+}</script></body></html>
