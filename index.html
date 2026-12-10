@@ -86,13 +86,13 @@ fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--
 <a href="#apply" class="btn">Apply for a place</a><a href="#sessions" class="btn ghost">See the programme</a>
 <div class="facts"><div><strong data-n="6">6</strong><span>live sessions</span></div><div><strong data-n="2">2</strong><span>weeks</span></div><div><strong data-n="1">1</strong><span>final speaking showcase</span></div><div><strong data-n="10">10</strong><span>questions to apply</span></div></div>
 </div>
-<svg viewBox="0 0 520 400" role="img" aria-label="A lit podium with a microphone on a conference stage, flags behind it">
+<svg id="stage" viewBox="0 0 520 400" role="img" aria-label="A lit podium with a microphone on a conference stage, flags behind it">
 <defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#e8b13a" stop-opacity="0"/></linearGradient>
 <linearGradient id="pd" x1="0" x2="1"><stop offset="0" stop-color="#2e8b3a"/><stop offset="1" stop-color="#1b5e27"/></linearGradient>
-<g id="fl"><rect x="0" y="0" width="3" height="120" fill="#c9d8d1"/><path d="M3 4h46l-8 14 8 14H3z"/></g></defs>
+<g id="fl0"><rect x="0" y="0" width="3" height="120" fill="#c9d8d1"/><path d="M3 4h46l-8 14 8 14H3z"><animate attributeName="d" dur="2.2s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M3 4h46l-8 14 8 14H3z;M3 4C15 0 35 8 49 3l-6 15 6 14C35 37 15 29 3 32z;M3 4C15 9 35 0 47 6l-6 13 8 13C35 26 15 37 3 32z;M3 4h46l-8 14 8 14H3z"/></path></g><g id="fl1"><rect x="0" y="0" width="3" height="120" fill="#c9d8d1"/><path d="M3 4h46l-8 14 8 14H3z"><animate attributeName="d" dur="2.6s" begin="-0.7s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M3 4h46l-8 14 8 14H3z;M3 4C15 0 35 8 49 3l-6 15 6 14C35 37 15 29 3 32z;M3 4C15 9 35 0 47 6l-6 13 8 13C35 26 15 37 3 32z;M3 4h46l-8 14 8 14H3z"/></path></g><g id="fl2"><rect x="0" y="0" width="3" height="120" fill="#c9d8d1"/><path d="M3 4h46l-8 14 8 14H3z"><animate attributeName="d" dur="2.4s" begin="-1.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="M3 4h46l-8 14 8 14H3z;M3 4C15 0 35 8 49 3l-6 15 6 14C35 37 15 29 3 32z;M3 4C15 9 35 0 47 6l-6 13 8 13C35 26 15 37 3 32z;M3 4h46l-8 14 8 14H3z"/></path></g></defs>
 <rect x="20" y="40" width="480" height="300" rx="18" fill="#1f3a8a"/>
-<g fill="#1e8449"><use href="#fl" x="70" y="80"/></g><g fill="#ffffff"><use href="#fl" x="130" y="70"/></g><g fill="#2e86c1"><use href="#fl" x="190" y="62"/></g>
-<g fill="#e8b13a"><use href="#fl" x="300" y="62"/></g><g fill="#1e8449"><use href="#fl" x="360" y="70"/></g><g fill="#c0392b"><use href="#fl" x="420" y="80"/></g>
+<g fill="#1e8449"><use href="#fl0" x="70" y="80"/></g><g fill="#ffffff"><use href="#fl1" x="130" y="70"/></g><g fill="#2e86c1"><use href="#fl2" x="190" y="62"/></g>
+<g fill="#e8b13a"><use href="#fl0" x="300" y="62"/></g><g fill="#1e8449"><use href="#fl1" x="360" y="70"/></g><g fill="#c0392b"><use href="#fl2" x="420" y="80"/></g>
 <polygon class="spot" points="230,0 290,0 380,340 140,340" fill="url(#sp)" style="animation:sway 5s ease-in-out infinite"/>
 <rect x="0" y="330" width="520" height="70" fill="#0d1a45"/><ellipse cx="260" cy="338" rx="120" ry="14" fill="#e8b13a" opacity=".35"/>
 <path d="M200 200h120l-12 138H212z" fill="url(#pd)"/><rect x="190" y="190" width="140" height="18" rx="4" fill="#246b2f"/><rect x="190" y="190" width="140" height="4" rx="2" fill="#f5e2b0"/>
@@ -187,7 +187,7 @@ catch(err){$('msg').textContent='Could not submit just now. Please check your co
 prog();
 const fit=()=>document.querySelectorAll('svg.logo').forEach(v=>{const t=v.querySelector('.t1'),i=v.querySelector('.t2');const x=t.getComputedTextLength()+24;v.querySelector('.gl').setAttribute('transform',`translate(${x} 30)`);i.setAttribute('x',x+23);const W=x+23+i.getComputedTextLength();v.querySelector('.t3').setAttribute('x',W/2);v.setAttribute('viewBox',`0 0 ${W} 64`);v.setAttribute('width',Math.round(W*(+v.getAttribute('height'))/64))});
 fit();document.fonts?.ready.then(fit);
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)$('stage').pauseAnimations?.();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,N=+el.dataset.n;if(RM)return;let t0;const st=t=>{t0??=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(N*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
