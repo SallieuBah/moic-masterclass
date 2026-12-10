@@ -59,6 +59,24 @@ footer{background:var(--g);color:#c9d2ee;font-size:14px}
 @media(max-width:600px){.facts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}nav a:not(.cta):not(.brand){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spot{animation:none!important}}
 @keyframes sway{0%,100%{opacity:.55}50%{opacity:.8}}
+
+/* interaction layer */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px #0f255966;border-color:var(--grn)}
+.card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:light-dark(#eef7ef,#16334f);color:var(--grn)}
+.btn{transition:transform .15s,box-shadow .2s,filter .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px #e2b64aaa;filter:brightness(1.05)}.btn:active{transform:scale(.97)}
+.sess li{transition:background .25s,padding .25s;border-radius:12px}.sess li:hover{background:light-dark(#fff,#0f1f50);padding-inline:12px}
+fieldset{transition:background .3s,box-shadow .3s;border-radius:16px;padding:14px;margin-inline:-14px}
+fieldset:focus-within{background:light-dark(#f6f8fd,#0f1f50);box-shadow:inset 4px 0 0 var(--grn)}
+fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--grn);font-weight:800}
+.opt{transition:border-color .2s,background .2s,transform .15s}.opt:hover{border-color:var(--grn)}.opt:active{transform:scale(.99)}
+.plabel{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 6px}
+.progress div{background:linear-gradient(90deg,var(--red),var(--gold),var(--grn))}
+.mic-pulse{transform-origin:273px 135px;animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+#done{position:relative}#done .badge{width:88px;height:88px;border-radius:50%;background:var(--grn);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-size:46px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mic-pulse,#done .badge{animation:none}.card:hover,.btn:hover{transform:none}}
 </style></head><body>
 <nav><a href="#" class="brand" style="margin-right:auto" aria-label="SL-MOIC Alumni, top of page"><img src="sl-moic-logo.png" alt="SL-MOIC — Sierra Leone Model Organization of Islamic Cooperation" width="150" height="49" style="display:block"></a><a href="#about">About</a><a href="#sessions">Programme</a><a href="#apply" class="cta">Apply now</a></nav>
 
@@ -66,7 +84,7 @@ footer{background:var(--g);color:#c9d2ee;font-size:14px}
 <h1>Find your voice. <em>Own the room.</em></h1>
 <p>The SL-MOIC Alumni Public Speaking Masterclass is a practical, two-week programme for former delegates and officials of the Sierra Leone Model Organization of Islamic Cooperation — built to turn nerves into presence and ideas into speeches people remember.</p>
 <a href="#apply" class="btn">Apply for a place</a><a href="#sessions" class="btn ghost">See the programme</a>
-<div class="facts"><div><strong>6</strong><span>live sessions</span></div><div><strong>2</strong><span>weeks</span></div><div><strong>1</strong><span>final speaking showcase</span></div><div><strong>10</strong><span>questions to apply</span></div></div>
+<div class="facts"><div><strong data-n="6">6</strong><span>live sessions</span></div><div><strong data-n="2">2</strong><span>weeks</span></div><div><strong data-n="1">1</strong><span>final speaking showcase</span></div><div><strong data-n="10">10</strong><span>questions to apply</span></div></div>
 </div>
 <svg viewBox="0 0 520 400" role="img" aria-label="A lit podium with a microphone on a conference stage, flags behind it">
 <defs><linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#e8b13a" stop-opacity="0"/></linearGradient>
@@ -79,26 +97,26 @@ footer{background:var(--g);color:#c9d2ee;font-size:14px}
 <rect x="0" y="330" width="520" height="70" fill="#0d1a45"/><ellipse cx="260" cy="338" rx="120" ry="14" fill="#e8b13a" opacity=".35"/>
 <path d="M200 200h120l-12 138H212z" fill="url(#pd)"/><rect x="190" y="190" width="140" height="18" rx="4" fill="#246b2f"/><rect x="190" y="190" width="140" height="4" rx="2" fill="#f5e2b0"/>
 <circle cx="260" cy="262" r="22" fill="none" stroke="#e8b13a" stroke-width="3"/><path d="M260 248l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#e8b13a"/>
-<path d="M250 190 C252 160 266 150 272 140" stroke="#cfd8d4" stroke-width="3" fill="none"/><rect x="266" y="124" width="14" height="22" rx="7" fill="#2b2b2b" transform="rotate(25 273 135)"/>
+<path d="M250 190 C252 160 266 150 272 140" stroke="#cfd8d4" stroke-width="3" fill="none"/><circle class="mic-pulse" cx="273" cy="135" r="22" fill="none" stroke="#e2b64a" stroke-width="2"/><rect x="266" y="124" width="14" height="22" rx="7" fill="#2b2b2b" transform="rotate(25 273 135)"/>
 </svg></header>
 
 <section class="band" id="about"><div class="wrap">
-<h2>Why this masterclass</h2><p class="note" style="font-size:17px;max-width:46em">At SL-MOIC you debated resolutions and chaired committees. This programme builds on that experience — and on where each speaker is today — with practice, feedback and a stage of your own at the end.</p>
+<h2 class="rv">Why this masterclass</h2><p class="note" style="font-size:17px;max-width:46em">At SL-MOIC you debated resolutions and chaired committees. This programme builds on that experience — and on where each speaker is today — with practice, feedback and a stage of your own at the end.</p>
 <div class="grid3" style="margin-top:24px">
-<div class="card"><h3>Beat stage fright</h3><p>Practical techniques for managing glossophobia, so nerves become energy rather than a barrier.</p></div>
-<div class="card"><h3>Speak with structure</h3><p>Organise ideas clearly, keep your train of thought, and land your message every time.</p></div>
-<div class="card"><h3>Command your delivery</h3><p>Voice projection, pace, body language and audience engagement — practised, not just discussed.</p></div>
+<div class="card rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 5 5.6.8-4 3.9.9 5.5L12 14.6 7.1 17.2l.9-5.5-4-3.9 5.6-.8z"/></svg></div><h3>Beat stage fright</h3><p>Practical techniques for managing glossophobia, so nerves become energy rather than a barrier.</p></div>
+<div class="card rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div><h3>Speak with structure</h3><p>Organise ideas clearly, keep your train of thought, and land your message every time.</p></div>
+<div class="card rv"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></div><h3>Command your delivery</h3><p>Voice projection, pace, body language and audience engagement — practised, not just discussed.</p></div>
 </div></div></section>
 
 <section class="band alt" id="sessions"><div class="wrap">
-<h2>Six sessions, two weeks, one showcase</h2><p class="note">Participants commit to all six sessions, the practical exercises and the final speaking showcase.</p>
+<h2 class="rv">Six sessions, two weeks, one showcase</h2><p class="note">Participants commit to all six sessions, the practical exercises and the final speaking showcase.</p>
 <ul class="sess">
-<li><i>1</i><div><h3>Foundations &amp; fear</h3><p>Understanding glossophobia and building a confident speaker mindset.</p></div></li>
-<li><i>2</i><div><h3>Crafting your message</h3><p>Structure, clarity and making ideas easy to follow.</p></div></li>
-<li><i>3</i><div><h3>Voice &amp; delivery</h3><p>Projection, pace, pauses and expressive speech.</p></div></li>
-<li><i>4</i><div><h3>Presence &amp; body language</h3><p>Posture, gesture, eye contact and using the stage.</p></div></li>
-<li><i>5</i><div><h3>Engaging any audience</h3><p>Storytelling, persuasion and handling questions.</p></div></li>
-<li><i>6</i><div><h3>Final speaking showcase</h3><p>Deliver your speech and receive feedback.</p></div></li>
+<li class="rv"><i>1</i><div><h3>Foundations &amp; fear</h3><p>Understanding glossophobia and building a confident speaker mindset.</p></div></li>
+<li class="rv"><i>2</i><div><h3>Crafting your message</h3><p>Structure, clarity and making ideas easy to follow.</p></div></li>
+<li class="rv"><i>3</i><div><h3>Voice &amp; delivery</h3><p>Projection, pace, pauses and expressive speech.</p></div></li>
+<li class="rv"><i>4</i><div><h3>Presence &amp; body language</h3><p>Posture, gesture, eye contact and using the stage.</p></div></li>
+<li class="rv"><i>5</i><div><h3>Engaging any audience</h3><p>Storytelling, persuasion and handling questions.</p></div></li>
+<li class="rv"><i>6</i><div><h3>Final speaking showcase</h3><p>Deliver your speech and receive feedback.</p></div></li>
 </ul><p class="note">Session topics are an outline; the organising team will confirm dates and venue with selected participants.</p>
 </div></section>
 
@@ -106,7 +124,7 @@ footer{background:var(--g);color:#c9d2ee;font-size:14px}
 <form id="f" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
 <p hidden><label>Leave blank <input name="bot-field"></label></p>
 <h2>Registration form</h2><p class="hint">All questions are required unless marked optional. Your answers go only to the organising team.</p>
-<div class="progress" aria-hidden="true"><div id="bar"></div></div>
+<p class="plabel"><span id="pl">0 of 10 answered</span><span id="pp">Let's begin</span></p><div class="progress" aria-hidden="true"><div id="bar"></div></div>
 <fieldset data-k="name"><label class="q" for="name">1. Full name <span class="req">*</span></label><input type="text" id="name" autocomplete="name"><div class="err">Please enter your full name.</div></fieldset>
 <fieldset data-k="contact"><legend>2. Contact information <span class="req">*</span></legend><p class="hint">Your active phone number and email address.</p>
 <div class="two"><input type="tel" id="phone" placeholder="Phone, e.g. +232 76 123 456" autocomplete="tel" aria-label="Phone number"><input type="email" id="email" placeholder="Email address" autocomplete="email" aria-label="Email address"></div><div class="err">Please enter a phone number and a valid email.</div></fieldset>
@@ -122,11 +140,12 @@ footer{background:var(--g);color:#c9d2ee;font-size:14px}
 <button class="btn" type="submit" id="sub" style="width:100%">Submit application</button>
 <p class="note" id="msg" role="status" style="text-align:center"></p>
 </form>
-<div id="done"><h2>Application received</h2><p>Thank you, <span id="dn"></span>. The organising team will review your application and contact you by phone or email.</p></div>
+<div id="done"><div class="badge">✓</div><h2>Application received!</h2><p>Thank you, <span id="dn"></span>. The organising team will review your application and contact you by phone or email.</p></div>
 </section>
 
 
 
+<canvas id="cf"></canvas>
 <form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="editions"><input name="roles"><input name="level"><input name="feeling"><input name="challenge"><input name="skills"><input name="goal"><input name="commit"><input name="submitted"></form>
 
 <div class="stripe"></div><footer class="band" style="text-align:center"><div class="wrap"><div style="display:flex;justify-content:center;margin-bottom:14px"><img src="sl-moic-logo.png" alt="SL-MOIC — Sierra Leone Model Organization of Islamic Cooperation" width="240" height="79" style="display:block"></div><strong style="color:var(--gold);letter-spacing:.04em">SL-MOIC ALUMNI · PUBLIC SPEAKING MASTERCLASS · FREETOWN</strong><br>Questions? Contact the organising committee.<br><small>A model simulation — not affiliated with the official OIC.</small></div></footer>
@@ -147,7 +166,8 @@ roles:vals('roles'),roles_other:$('roles_other').value.trim(),level:vals('level'
 skills:[$('s1').value.trim(),$('s2').value.trim(),$('s3').value.trim()],goal:$('goal').value.trim(),commit:vals('commit')[0]||''});
 const checks={name:a=>a.name.length>1,contact:a=>a.phone.replace(/\D/g,'').length>=7&&/^\S+@\S+\.\S+$/.test(a.email),editions:a=>a.editions,roles:a=>a.roles.length&&(!a.roles.includes('Other')||a.roles_other),
 level:a=>a.level,feeling:a=>a.feeling,challenge:a=>a.challenge&&(a.challenge!=='Other'||a.challenge_other),skills:a=>a.skills.every(Boolean),goal:a=>a.goal.length>9,commit:a=>a.commit};
-const prog=()=>{const a=read(),n=Object.values(checks).filter(c=>c(a)).length;$('bar').style.width=n*10+'%';
+const MSG=['Let\'s begin','Great start!','Nice, keep going','You\'re on a roll','Almost halfway','Halfway there!','Looking good','Strong answers','Nearly done','One more to go','All set — submit!'];
+const prog=()=>{const a=read(),n=Object.values(checks).filter(c=>c(a)).length;$('bar').style.width=n*10+'%';$('pl').textContent=n+' of 10 answered';$('pp').textContent=MSG[n];for(const fs of f.querySelectorAll('fieldset[data-k]'))fs.classList.toggle('ok',!!checks[fs.dataset.k](a));
 $('roles_other').style.display=a.roles.includes('Other')?'block':'none';$('challenge_other').style.display=a.challenge==='Other'?'block':'none';
 try{localStorage.setItem('moic-draft',JSON.stringify(a))}catch(e){}};
 const fill=a=>{if(!a)return;for(const k of['name','phone','email','editions','goal','roles_other','challenge_other'])if(a[k])$(k).value=a[k];(a.skills||[]).forEach((s,i)=>$('s'+(i+1)).value=s||'');
@@ -162,7 +182,15 @@ const body=new URLSearchParams({'form-name':'registration','bot-field':f.querySe
 roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),level:a.level,feeling:a.feeling,
 challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,skills:a.skills.join('; '),goal:a.goal,commit:a.commit,submitted:new Date().toLocaleString()});
 try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;
-try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent=''}
+try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent='';confetti()}
 catch(err){$('msg').textContent='Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
 prog();
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,N=+el.dataset.n;if(RM)return;let t0;const st=t=>{t0??=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(N*(1-(1-p)**3));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+function confetti(){if(RM)return;const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const C=['#d32f2f','#2e8b3a','#e2b64a','#0f2559','#4cb85a'];
+const P=Array.from({length:160},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,s:Math.random()*8+4,r:Math.random()*6,c:C[Math.random()*5|0]}));let fr=0;
+const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++fr<180)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
 }</script></body></html>
