@@ -77,6 +77,13 @@ fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--
 @keyframes pop{from{transform:scale(0)}}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mic-pulse,#done .badge{animation:none}.card:hover,.btn:hover{transform:none}}
+#gate{max-width:720px;margin:auto;text-align:center}
+.gate-badge{display:inline-block;background:var(--red);color:#fff;font:800 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;border-radius:99px;margin-bottom:16px}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px auto 0;max-width:520px}
+.cd div{background:var(--g);color:#fff;border-radius:16px;padding:16px 6px;border-bottom:5px solid var(--gold)}
+.cd b{display:block;font:800 clamp(28px,7vw,44px)/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:#c9d2ee}
+.deadline{background:light-dark(#fff8e6,#2a2a12);border:1.5px solid var(--gold);border-radius:12px;padding:10px 14px;font-weight:600;margin:0 0 18px}
 </style></head><body>
 <nav><a href="#" class="brand" style="margin-right:auto" aria-label="SL-MOIC Alumni, top of page"><svg class="logo" viewBox="0 0 220 64" width="140" height="41" role="img" aria-label="SL-MOIC Alumni" style="display:block;overflow:visible"><g font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="46"><text class="t1" x="0" y="46"><tspan fill="#4cb85a">SL</tspan><tspan fill="#fff">-M</tspan></text><g class="gl" transform="translate(136 30)"><circle r="20" fill="none" stroke="#2e8b3a" stroke-width="4.4"/><circle r="20" fill="none" stroke="#d32f2f" stroke-width="4.4" stroke-dasharray="37.7 125.7" transform="rotate(-90)"/><circle r="15.6" fill="#1f3a8a"/><g fill="none" stroke="#9fb3ea" stroke-width="1.20"><ellipse rx="7.0" ry="15.6"/><path d="M-15.6 0H15.6M0 -15.6V15.6"/></g><path d="M-7.8 -7.0c4.7 -3.9 10.9 -1.6 9.4 4.7s-6.2 3.1 -4.7 9.4c-4.7 0 -7.8 -6.2 -4.7 -14.0z" fill="#4cb85a"/><path d="M2.3 3.1c4.7 0 6.2 4.7 3.1 8.6c-3.1 0 -4.7 -4.7 -3.1 -8.6z" fill="#4cb85a"/></g><text class="t2" x="158" y="46" fill="#fff">IC</text></g><text class="t3" x="110" y="62" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#c9d2ee">ALUMNI NETWORK</text></svg></a><a href="#about">About</a><a href="#sessions">Programme</a><a href="#apply" class="cta">Apply now</a></nav>
 
@@ -121,9 +128,14 @@ fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--
 </div></section>
 
 <section class="band" id="apply">
+<div id="gate" hidden><div class="gate-badge" id="gate-badge">Applications open soon</div>
+<h2 id="gate-title">Applications open 14 December</h2>
+<p id="gate-text" class="hint" style="font-size:17px">The application period runs from <strong>14 to 31 December</strong> (Freetown time). Come back on 14 December to apply.</p>
+<div class="cd" id="cd" aria-live="polite"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>minutes</span></div><div><b id="cd-s">0</b><span>seconds</span></div></div>
+</div>
 <form id="f" novalidate>
 <p hidden><label>Leave blank <input name="bot-field"></label></p>
-<h2>Registration form</h2><p class="hint">All questions are required unless marked optional. Your answers go only to the organising team.</p>
+<h2>Registration form</h2><p class="deadline" id="dl">Applications close 31 December at 23:59 (Freetown time)</p><p class="hint">All questions are required unless marked optional. Your answers go only to the organising team.</p>
 <p class="plabel"><span id="pl">0 of 10 answered</span><span id="pp">Let's begin</span></p><div class="progress" aria-hidden="true"><div id="bar"></div></div>
 <fieldset data-k="name"><label class="q" for="name">1. Full name <span class="req">*</span></label><input type="text" id="name" autocomplete="name"><div class="err">Please enter your full name.</div></fieldset>
 <fieldset data-k="contact"><legend>2. Contact information <span class="req">*</span></legend><p class="hint">Your active phone number and email address.</p>
@@ -183,8 +195,17 @@ roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),experienc
 biggest_challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,top_skills:a.skills.join('; '),development_goal:a.goal,commitment:a.commit};
 try{if(!f.querySelector('[name=bot-field]').value){const r=await fetch(SB+'/rest/v1/masterclass_applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw 0;}
 try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent='';confetti()}
-catch(err){$('msg').textContent='Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
+catch(err){$('msg').textContent=(Date.now()<OPEN||Date.now()>=CLOSE)?'Applications are not open at this time (14–31 December, Freetown time).':'Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
 prog();
+/* application window: 14 Dec 00:00 to 31 Dec 23:59 Freetown time (GMT); the database enforces the same window */
+const OPEN=Date.UTC(2026,11,14,0,0,0),CLOSE=Date.UTC(2027,0,1,0,0,0);
+const gate=()=>{const now=Date.now(),g=$('gate');
+if(now>=OPEN&&now<CLOSE){g.hidden=true;if($('done').style.display!=='block')f.style.display='block';
+const left=CLOSE-now,days=Math.floor(left/864e5);$('dl')&&($('dl').textContent=days>=1?`Applications close 31 December at 23:59 (Freetown time) · ${days} day${days>1?'s':''} left`:'Last day: applications close tonight at 23:59 (Freetown time)');return}
+f.style.display='none';$('done').style.display='none';g.hidden=false;
+if(now>=CLOSE){$('gate-badge').textContent='Applications closed';$('gate-title').textContent='Applications are now closed';$('gate-text').innerHTML='Thank you for your interest. The application period ended on <strong>31 December</strong>. Selected participants will be contacted by the organising team.';$('cd').hidden=true;return}
+const t=Math.max(0,OPEN-now);$('cd-d').textContent=Math.floor(t/864e5);$('cd-h').textContent=Math.floor(t/36e5)%24;$('cd-m').textContent=Math.floor(t/6e4)%60;$('cd-s').textContent=Math.floor(t/1e3)%60;};
+gate();setInterval(gate,1000);
 const fit=()=>document.querySelectorAll('svg.logo').forEach(v=>{const t=v.querySelector('.t1'),i=v.querySelector('.t2');const x=t.getComputedTextLength()+24;v.querySelector('.gl').setAttribute('transform',`translate(${x} 30)`);i.setAttribute('x',x+23);const W=x+23+i.getComputedTextLength();v.querySelector('.t3').setAttribute('x',W/2);v.setAttribute('viewBox',`0 0 ${W} 64`);v.setAttribute('width',Math.round(W*(+v.getAttribute('height'))/64))});
 fit();document.fonts?.ready.then(fit);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)$('stage').pauseAnimations?.();
