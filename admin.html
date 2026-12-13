@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applications – SL-MOIC Masterclass</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f2559;--grn:#2e8b3a;--red:#d32f2f;--gold:#e2b64a;--line:#d6dcea;--mut:#4e5a7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f4f7fd;color:#14224f;font:16px/1.5 Figtree,system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:16px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header b{font:800 19px Montserrat,sans-serif}header b span{color:#4cb85a}
+.stripe{height:5px;background:linear-gradient(90deg,var(--red) 0 30%,var(--grn) 30%)}
+main{padding:24px max(4vw,16px);max-width:1400px;margin:auto}
+h1{font:800 clamp(24px,4vw,32px)/1.1 Montserrat,sans-serif;margin:0 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;max-width:420px;margin:40px auto}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;font:16px Figtree,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:99px;font:600 16px Figtree,sans-serif;cursor:pointer;background:var(--gold);color:#1b1404}
+.btn.g{background:var(--grn);color:#fff}.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#msg{color:var(--red);min-height:1.5em;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.bar input{max-width:320px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600}
+.stat b{font:800 22px Montserrat,sans-serif;color:var(--red);margin-right:6px}
+.scroll{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{position:sticky;top:0;background:var(--g);color:#fff;text-align:left;padding:10px;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;min-width:120px;max-width:340px}
+tr:nth-child(even) td{background:#f8faff}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+[hidden]{display:none!important}
+</style></head><body>
+<header><b><span>SL</span>-MOIC Masterclass · Applications</b><button class="btn o" id="out" hidden>Sign out</button></header><div class="stripe"></div>
+<main>
+<section id="login" class="card">
+<h1>Organiser sign-in</h1><p style="color:var(--mut);margin:0">Use the FTG-SL admin account.</p>
+<form id="lf"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<p id="msg" role="status"></p><button class="btn g" style="width:100%">Sign in</button></form>
+</section>
+<section id="app" hidden>
+<h1>Masterclass applications</h1>
+<div class="bar"><div class="stat"><b id="cnt">0</b>applications</div><div class="stat"><b id="yes">0</b>fully committed</div>
+<input id="q" type="search" placeholder="Search name, email, phone…" aria-label="Search">
+<button class="btn" id="xl">Download Excel</button><button class="btn g" id="rf">Refresh</button></div>
+<div class="scroll"><table id="t"></table></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>{
+const sb=supabase.createClient('https://pqcbmvwieqxbklhoqket.supabase.co','sb_publishable_UJX73DDqb8DXj5loEwuTJw_wKla-T0x');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS=[['Submitted','created_at'],['Full name','full_name'],['Phone','phone'],['Email','email'],['SL-MOIC editions','editions'],['Roles','roles'],['Speaking experience','experience_level'],['Feeling when speaking','speaking_feeling'],['Biggest challenge','biggest_challenge'],['Top 3 skills','top_skills'],['Development goal','development_goal'],['Commitment','commitment']];
+const fmt=d=>new Date(d).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+let rows=[];
+const render=()=>{const q=$('q').value.trim().toLowerCase();const v=q?rows.filter(r=>[r.full_name,r.email,r.phone].join(' ').toLowerCase().includes(q)):rows;
+$('cnt').textContent=rows.length;$('yes').textContent=rows.filter(r=>r.commitment.startsWith('Yes')).length;
+$('t').innerHTML='<tr>'+COLS.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+(v.length?v.map(r=>'<tr>'+COLS.map(c=>`<td>${esc(c[1]==='created_at'?fmt(r[c[1]]):r[c[1]])}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${COLS.length}" class="empty">${rows.length?'No matches.':'No applications yet.'}</td></tr>`)};
+const load=async()=>{$('rf').disabled=true;const {data,error}=await sb.from('masterclass_applications').select('*').order('created_at',{ascending:false});$('rf').disabled=false;
+if(error){$('t').innerHTML=`<tr><td class="empty">Could not load: ${esc(error.message)}</td></tr>`;return}rows=data;render()};
+const show=on=>{$('login').hidden=on;$('app').hidden=!on;$('out').hidden=!on;if(on)load()};
+$('lf').addEventListener('submit',async e=>{e.preventDefault();$('msg').textContent='Signing in…';
+const {error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});
+if(error){$('msg').textContent='Sign-in failed: '+error.message;return}$('msg').textContent='';show(true)});
+$('out').onclick=async()=>{await sb.auth.signOut();rows=[];show(false)};
+$('rf').onclick=load;$('q').addEventListener('input',render);
+$('xl').onclick=()=>{const data=rows.map(r=>Object.fromEntries(COLS.map(c=>[c[0],c[1]==='created_at'?fmt(r[c[1]]):r[c[1]]])));
+const ws=XLSX.utils.json_to_sheet(data,{header:COLS.map(c=>c[0])});ws['!cols']=COLS.map(c=>({wch:c[1]==='development_goal'?60:c[1]==='top_skills'||c[1]==='biggest_challenge'?40:22}));
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Applications');XLSX.writeFile(wb,'SL-MOIC_Masterclass_Applications_'+new Date().toLocaleDateString('en-CA')+'.xlsx')};
+sb.auth.getSession().then(({data})=>show(!!data.session));
+}</script>
+</body></html>

@@ -121,7 +121,7 @@ fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--
 </div></section>
 
 <section class="band" id="apply">
-<form id="f" name="registration" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+<form id="f" novalidate>
 <p hidden><label>Leave blank <input name="bot-field"></label></p>
 <h2>Registration form</h2><p class="hint">All questions are required unless marked optional. Your answers go only to the organising team.</p>
 <p class="plabel"><span id="pl">0 of 10 answered</span><span id="pp">Let's begin</span></p><div class="progress" aria-hidden="true"><div id="bar"></div></div>
@@ -146,7 +146,6 @@ fieldset.ok legend::after,fieldset.ok label.q::after{content:" ✓";color:var(--
 
 
 <canvas id="cf"></canvas>
-<form name="registration" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="name"><input name="phone"><input name="email"><input name="editions"><input name="roles"><input name="level"><input name="feeling"><input name="challenge"><input name="skills"><input name="goal"><input name="commit"><input name="submitted"></form>
 
 <div class="stripe"></div><footer class="band" style="text-align:center"><div class="wrap"><div style="display:flex;justify-content:center;margin-bottom:14px"><svg class="logo" viewBox="0 0 220 64" width="200" height="58" role="img" aria-label="SL-MOIC Alumni" style="display:block;overflow:visible"><g font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="46"><text class="t1" x="0" y="46"><tspan fill="#4cb85a">SL</tspan><tspan fill="#fff">-M</tspan></text><g class="gl" transform="translate(136 30)"><circle r="20" fill="none" stroke="#2e8b3a" stroke-width="4.4"/><circle r="20" fill="none" stroke="#d32f2f" stroke-width="4.4" stroke-dasharray="37.7 125.7" transform="rotate(-90)"/><circle r="15.6" fill="#1f3a8a"/><g fill="none" stroke="#9fb3ea" stroke-width="1.20"><ellipse rx="7.0" ry="15.6"/><path d="M-15.6 0H15.6M0 -15.6V15.6"/></g><path d="M-7.8 -7.0c4.7 -3.9 10.9 -1.6 9.4 4.7s-6.2 3.1 -4.7 9.4c-4.7 0 -7.8 -6.2 -4.7 -14.0z" fill="#4cb85a"/><path d="M2.3 3.1c4.7 0 6.2 4.7 3.1 8.6c-3.1 0 -4.7 -4.7 -3.1 -8.6z" fill="#4cb85a"/></g><text class="t2" x="158" y="46" fill="#fff">IC</text></g><text class="t3" x="110" y="62" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1" fill="#c9d2ee">ALUMNI NETWORK</text></svg></div><strong style="color:var(--gold);letter-spacing:.04em">SL-MOIC ALUMNI · PUBLIC SPEAKING MASTERCLASS · FREETOWN</strong><br>Questions? Contact the organising committee.<br><small>A model simulation — not affiliated with the official OIC.</small></div></footer>
 
@@ -174,14 +173,15 @@ const fill=a=>{if(!a)return;for(const k of['name','phone','email','editions','go
 for(const k of['roles','level','feeling','challenge','commit']){const v=[].concat(a[k]||[]);f.querySelectorAll(`[name=${k}]`).forEach(e=>e.checked=v.includes(e.value))}prog()};
 try{fill(JSON.parse(localStorage.getItem('moic-draft')))}catch(e){}
 f.addEventListener('input',e=>{prog();e.target.closest('fieldset')?.classList.remove('bad')});
+const SB='https://pqcbmvwieqxbklhoqket.supabase.co',KEY='sb_publishable_UJX73DDqb8DXj5loEwuTJw_wKla-T0x';
 f.addEventListener('submit',async e=>{e.preventDefault();const a=read();let first=null;
 for(const fs of f.querySelectorAll('fieldset[data-k]')){const ok=checks[fs.dataset.k](a);fs.classList.toggle('bad',!ok);if(!ok&&!first)first=fs}
 if(first){first.scrollIntoView({block:'center'});$('msg').textContent='Please complete the highlighted questions.';return}
 $('sub').disabled=true;$('msg').textContent='Submitting…';
-const body=new URLSearchParams({'form-name':'registration','bot-field':f.querySelector('[name=bot-field]').value,name:a.name,phone:a.phone,email:a.email,editions:a.editions,
-roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),level:a.level,feeling:a.feeling,
-challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,skills:a.skills.join('; '),goal:a.goal,commit:a.commit,submitted:new Date().toLocaleString()});
-try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;
+const row={full_name:a.name,phone:a.phone,email:a.email,editions:a.editions,
+roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),experience_level:a.level,speaking_feeling:a.feeling,
+biggest_challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,top_skills:a.skills.join('; '),development_goal:a.goal,commitment:a.commit};
+try{if(!f.querySelector('[name=bot-field]').value){const r=await fetch(SB+'/rest/v1/masterclass_applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw 0;}
 try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent='';confetti()}
 catch(err){$('msg').textContent='Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
 prog();
