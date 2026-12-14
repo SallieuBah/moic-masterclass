@@ -193,7 +193,7 @@ $('sub').disabled=true;$('msg').textContent='Submitting…';
 const row={full_name:a.name,phone:a.phone,email:a.email,editions:a.editions,
 roles:a.roles.map(r=>r==='Other'?'Other: '+a.roles_other:r).join('; '),experience_level:a.level,speaking_feeling:a.feeling,
 biggest_challenge:a.challenge==='Other'?'Other: '+a.challenge_other:a.challenge,top_skills:a.skills.join('; '),development_goal:a.goal,commitment:a.commit};
-try{if(!f.querySelector('[name=bot-field]').value){const r=await fetch(SB+'/rest/v1/masterclass_applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(row)});if(!r.ok)throw 0;}
+try{if(!f.querySelector('[name=bot-field]').value){const r=await fetch(SB+'/rest/v1/masterclass_applications',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY,Prefer:'return=minimal'},body:JSON.stringify(row)});if(r.status===409){$('msg').textContent='You have already applied with this name and email or phone number. Only one application per person is accepted. If you need to change your answers, please contact the organising team.';$('sub').disabled=false;return}if(!r.ok)throw 0;}
 try{localStorage.removeItem('moic-draft')}catch(x){}$('dn').textContent=a.name;f.style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'center'});$('msg').textContent='';confetti()}
 catch(err){$('msg').textContent=(Date.now()<OPEN||Date.now()>=CLOSE)?'Applications are not open at this time (14–31 December, Freetown time).':'Could not submit just now. Please check your connection and try again.'}$('sub').disabled=false});
 prog();
